@@ -73,29 +73,39 @@ npm run docs:preview
 - 外部仓库发送 `repository_dispatch` 事件 `update-articles`。
 - 每天 UTC 20:00 定时兜底同步。
 
-如需私有仓库一更新就立即部署，在 `MyArticles` 中增加一个 PAT（对公开仓库的 `Contents` 为 Read and write），保存为 Secret `SITE_DISPATCH_TOKEN`，并添加工作流：
+如需私有仓库一更新就立即部署，需要在 `MyArticles` 仓库中放一个**对公开仓库有写权限**的 PAT：
+
+- Token 的 Repository access 选择 `ioMayday/ioMayday.github.io`，**不是** `MyArticles`。
+- Permissions 选择 `Contents: Read and write`，不是 `Actions`。
+- Secret 名称 `SITE_DISPATCH_TOKEN`，必须添加在 **`MyArticles`** 仓库的 Settings → Secrets and variables → Actions 中。
+- `MyArticles` 的 Actions 必须是启用状态。
 
 ```yaml
 name: Trigger Site Build
+
 on:
   push:
     branches: [master]
+  workflow_dispatch:
 
 jobs:
   trigger:
     runs-on: ubuntu-latest
     env:
-      SITE_DISPATCH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+      GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
     steps:
-      - name: Trigger public site
-        if: env.SITE_DISPATCH_TOKEN != ''
+      - name: Check dispatch token
         run: |
-          curl -fsS -X POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $SITE_DISPATCH_TOKEN" \
-            https://api.github.com/repos/ioMayday/ioMayday.github.io/dispatches \
-            -d '{"event_type":"update-articles"}'
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Missing SITE_DISPATCH_TOKEN in MyArticles repository secrets."
+            exit 1
+          fi
+
+      - name: Dispatch public site build
+        run: gh api --method POST /repos/ioMayday/ioMayday.github.io/dispatches -f event_type=update-articles
 ```
+
+配置后到 `MyArticles` → **Actions → Trigger Site Build → Run workflow** 手动测试。成功时，公开仓库的 Actions 会新增一条 `repository_dispatch` 运行记录。若没有记录，优先检查 Secret 所在仓库、Token 权限范围和 Actions 是否启用。
 
 ## 新增手写文章
 
