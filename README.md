@@ -2,6 +2,10 @@
 
 ioMayday 的个人主页，基于 [VitePress](https://vitepress.dev/) 构建，通过 GitHub Actions 部署到 GitHub Pages。博客文章在构建时从私有仓库 `MyArticles` 自动同步，原始 Markdown 不会提交到公开仓库。
 
+- 项目页汇总公开仓库与私有仓库的主题介绍。
+- 博客页会自动收集 `docs/blog/posts/` 下的 Markdown 文章并按日期排序，新增文章只需要放入文件。
+- 站点支持本地搜索、深浅色主题与移动端布局。
+
 ## 本地开发
 
 ```bash
@@ -24,18 +28,18 @@ npm run docs:preview
 
 ## 内容结构
 
-| 路径 | 说明 |
-| --- | --- |
-| `docs/index.md` | 首页 |
-| `docs/projects/index.md` | 项目汇总 |
-| `docs/about/index.md` | 关于 |
-| `docs/blog/index.md` | 博客列表（分类、标签、时间线） |
-| `docs/blog/posts/` | 手写博客文章 |
-| `docs/blog/articles/` | 从 `MyArticles` 生成，已 gitignore |
-| `scripts/sync-articles.mjs` | 私有文章同步脚本 |
-| `docs/.vitepress/theme/data/projects.ts` | 项目卡片数据 |
-| `docs/.vitepress/theme/custom.css` | 主题样式 |
-| `.github/workflows/deploy.yml` | GitHub Pages 部署 |
+| 路径                                       | 说明                                 |
+| ------------------------------------------ | ------------------------------------ |
+| `docs/index.md`                          | 首页                                 |
+| `docs/projects/index.md`                 | 项目汇总                             |
+| `docs/about/index.md`                    | 关于                                 |
+| `docs/blog/index.md`                     | 博客列表（分类、标签、时间线）       |
+| `docs/blog/posts/`                       | 手写博客文章                         |
+| `docs/blog/articles/`                    | 从 `MyArticles` 生成，已 gitignore |
+| `scripts/sync-articles.mjs`              | 私有文章同步脚本                     |
+| `docs/.vitepress/theme/data/projects.ts` | 项目卡片数据                         |
+| `docs/.vitepress/theme/custom.css`       | 主题样式                             |
+| `.github/workflows/deploy.yml`           | GitHub Pages 部署                    |
 
 ## 私有文章同步
 
@@ -120,7 +124,7 @@ description: 一句话摘要
 
 首次部署前，在仓库 **Settings → Pages → Build and deployment** 中将 **Source** 设为 **GitHub Actions**。
 
-之后每次推送到 `master` 分支，`.github/workflows/deploy.yml` 会自动构建并发布到 <https://iomayday.github.io/>。
+之后每次推送到 `master` 分支，`.github/workflows/deploy.yml` 会自动构建并发布到 [https://iomayday.github.io/](https://iomayday.github.io/)。
 
 ## 隐私提醒
 
