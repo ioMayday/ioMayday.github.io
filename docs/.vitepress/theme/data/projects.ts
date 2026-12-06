@@ -97,7 +97,7 @@ export const projects: Project[] = [
     name: 'little_lotus',
     repo: 'https://github.com/ioMayday/little_lotus',
     description:
-      '「小荷花教室练功房」：面向小学班级的课堂积分管理网页，以成长水位图记录学习与运动表现，纯前端单文件、数据本地保存。',
+      '「小荷花教室练功房」：创意源自噜妹儿，面向小学班级的课堂积分管理网页，以成长水位图记录学习与运动表现，纯前端单文件、数据本地保存。',
     tags: ['教育', '纯前端', '数据可视化'],
     visibility: 'private',
     featured: true
