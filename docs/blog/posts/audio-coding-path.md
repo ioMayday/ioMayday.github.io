@@ -3,10 +3,18 @@ title: 音频编码学习路线：从 PCM 到 LC3 与 Lyra
 date: 2026-11-20
 category: 音频技术
 tags: [音频编码, 学习路径]
+author: 来知晓
 description: 梳理音频编码的核心概念与学习顺序，从采样与量化一路走到低码率神经语音编码。
 ---
 
 # 音频编码学习路线：从 PCM 到 LC3 与 Lyra
+
+<div class="post-meta">
+  <span>作者：来知晓</span>
+  <span>2026-11-20</span>
+  <span class="post-meta__category">音频技术</span>
+  <span class="post-meta__tags">#音频编码 #学习路径</span>
+</div>
 
 音频编码看起来门槛很高：心理声学、变换编码、熵编码、神经网络，每一个词都能展开成一门课。但如果把问题放回原点，它其实只回答一件事——**怎样用更少的比特，保住耳朵最在意的信息**。
 

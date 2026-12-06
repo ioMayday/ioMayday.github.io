@@ -3,10 +3,18 @@ title: 把重复劳动交给脚本
 date: 2026-09-12
 category: 效率工具
 tags: [Python, 自动化]
+author: 来知晓
 description: 判断一件事值不值得脚本化，不看它有多难，而看它会不会反复出现。
 ---
 
 # 把重复劳动交给脚本
+
+<div class="post-meta">
+  <span>作者：来知晓</span>
+  <span>2026-09-12</span>
+  <span class="post-meta__category">效率工具</span>
+  <span class="post-meta__tags">#Python #自动化</span>
+</div>
 
 有些工作单次只要几分钟，但一周做十次，一年就是几十个小时。脚本的价值不在于技术含量，而在于**把注意力从重复动作里解放出来**。
 

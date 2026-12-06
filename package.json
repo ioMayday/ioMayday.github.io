@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "sync:articles": "node scripts/sync-articles.mjs",
+    "predocs:dev": "node scripts/sync-articles.mjs",
+    "predocs:build": "node scripts/sync-articles.mjs",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs"

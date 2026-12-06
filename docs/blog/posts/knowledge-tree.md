@@ -3,10 +3,18 @@ title: 用知识树管理长期学习
 date: 2026-10-18
 category: 知识管理
 tags: [知识树, 学习方法]
+author: 来知晓
 description: 收藏不等于掌握。把零散输入整理成有根、有连接、可生长的知识树，才能让学习真正沉淀下来。
 ---
 
 # 用知识树管理长期学习
+
+<div class="post-meta">
+  <span>作者：来知晓</span>
+  <span>2026-10-18</span>
+  <span class="post-meta__category">知识管理</span>
+  <span class="post-meta__tags">#知识树 #学习方法</span>
+</div>
 
 我们每天接收的信息并不少：文章、课程、播客、聊天记录。问题往往不在输入量，而在于**这些输入彼此之间没有关系**。收藏夹越堆越满，需要用时却什么也想不起来。
 

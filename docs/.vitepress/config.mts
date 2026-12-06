@@ -5,9 +5,11 @@ export default defineConfig({
   title: 'ioMayday',
   description: 'ioMayday 的个人主页：音频算法、AI 学习、项目与博客。',
   lastUpdated: true,
+  ignoreDeadLinks: true,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#0e7490' }],
+    ['meta', { name: 'referrer', content: 'no-referrer' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'ioMayday · Homie' }],
     ['meta', { property: 'og:description', content: '音频算法 · AI 学习 · 长期写作' }],

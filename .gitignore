@@ -1,5 +1,7 @@
 node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/blog/articles/
+.private-articles/
 .DS_Store
 *.local
